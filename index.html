@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cornerstone Essentials | Quality Stationery, Grocery & More</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus+Jakarta+Sans', sans-serif;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .product-card:hover .product-action {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .product-action {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-pill.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        .cart-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-indigo-900 text-white py-2 px-4 text-sm hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 text-indigo-300"></i> +1 (555) 123-4567</span>
+                <span class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 text-indigo-300"></i> hello@cornerstone.com</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-indigo-300 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="hover:text-indigo-300 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                <a href="#" class="hover:text-indigo-300 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 glass-header border-b border-slate-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center mr-3 shadow-lg shadow-indigo-200">
+                        <i data-lucide="shopping-bag" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
+                        Cornerstone
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="font-medium text-slate-600 hover:text-indigo-600 transition-colors">Home</a>
+                    <a href="#about" class="font-medium text-slate-600 hover:text-indigo-600 transition-colors">About</a>
+                    <a href="#products" class="font-medium text-slate-600 hover:text-indigo-600 transition-colors">Products</a>
+                    <a href="#offers" class="font-medium text-slate-600 hover:text-indigo-600 transition-colors">Offers</a>
+                    <a href="#contact" class="font-medium text-slate-600 hover:text-indigo-600 transition-colors">Contact</a>
+                </div>
+
+                <!-- Icons & CTA -->
+                <div class="flex items-center space-x-5">
+                    <button class="relative p-2 text-slate-600 hover:text-indigo-600 transition-colors">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full cart-dot">0</span>
+                    </button>
+                    <a href="#order" class="hidden sm:block bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-md hover:shadow-indigo-200">
+                        Shop Now
+                    </a>
+                    <button class="md:hidden text-slate-600">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-slate-50 pt-10 pb-20 lg:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate__animated animate__fadeInLeft">
+                    <span class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-indigo-600 uppercase bg-indigo-50 rounded-full">
+                        Your Neighborhood Hub
+                    </span>
+                    <h1 class="text-5xl lg:text-7xl font-bold text-slate-900 leading-tight mb-6">
+                        Quality Essentials, <br/>
+                        <span class="text-indigo-600">Delivered Fast.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                        From fresh morning produce to professional stationery sets, we bring the best of everything right to your doorstep with unmatched care.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#products" class="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold text-center hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100 flex items-center justify-center">
+                            Browse Products <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </a>
+                        <a href="#offers" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-2xl font-bold text-center hover:border-indigo-600 hover:text-indigo-600 transition-all">
+                            View Daily Deals
+                        </a>
+                    </div>
+                    <div class="mt-10 flex items-center space-x-6 text-sm text-slate-500">
+                        <div class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2 text-green-500"></i> Fresh Stock Daily</div>
+                        <div class="flex items-center"><i data-lucide="truck" class="w-5 h-5 mr-2 text-indigo-500"></i> Fast Delivery</div>
+                    </div>
+                </div>
+                <div class="relative animate__animated animate__fadeInRight">
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-indigo-100 rounded-full blur-3xl opacity-50"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-violet-100 rounded-full blur-3xl opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000" alt="Store Interior" class="rounded-[2.5rem] shadow-2xl relative z-10 w-full h-[500px] object-cover border-8 border-white">
+                    <div class="absolute bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 hidden md:block border border-slate-100 animate-bounce">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">100% Organic</p>
+                                <p class="text-xs text-slate-500">Available in Groceries</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Why Shop With Us?</h2>
+                <div class="w-20 h-1.5 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover-lift text-center">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="package" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Premium Quality</h3>
+                    <p class="text-slate-600">We source only the finest stationery brands and farm-fresh produce for our community.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover-lift text-center">
+                    <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="heart" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Community First</h3>
+                    <p class="text-slate-600">Family-owned and operated since 2010, focusing on personalized service and smiles.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover-lift text-center">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Swift Delivery</h3>
+                    <p class="text-slate-600">Order by 10 AM and get your essentials delivered by noon. That's our promise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="products" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Our Catalog</h2>
+                    <p class="text-slate-600">Explore our curated selection of daily essentials.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="filterProducts('all')" class="category-pill active px-6 py-2 rounded-full border border-slate-200 font-medium transition-all">All</button>
+                    <button onclick="filterProducts('grocery')" class="category-pill px-6 py-2 rounded-full border border-slate-200 bg-white font-medium hover:border-indigo-600 transition-all">Groceries</button>
+                    <button onclick="filterProducts('stationery')" class="category-pill px-6 py-2 rounded-full border border-slate-200 bg-white font-medium hover:border-indigo-600 transition-all">Stationery</button>
+                    <button onclick="filterProducts('household')" class="category-pill px-6 py-2 rounded-full border border-slate-200 bg-white font-medium hover:border-indigo-600 transition-all">Household</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="py-24 bg-indigo-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-indigo-800 skew-x-12 transform translate-x-1/2 opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6">Weekly Flash Sale!</h2>
+                    <p class="text-indigo-200 text-lg mb-8">Up to 40% off on all organic vegetables and premium office supplies. Offer ends soon!</p>
+                    <div class="flex gap-4 mb-8">
+                        <div class="bg-indigo-800 p-4 rounded-2xl border border-indigo-700 w-24 text-center">
+                            <span class="block text-3xl font-bold">02</span>
+                            <span class="text-xs text-indigo-300 uppercase">Days</span>
+                        </div>
+                        <div class="bg-indigo-800 p-4 rounded-2xl border border-indigo-700 w-24 text-center">
+                            <span class="block text-3xl font-bold">14</span>
+                            <span class="text-xs text-indigo-300 uppercase">Hours</span>
+                        </div>
+                        <div class="bg-indigo-800 p-4 rounded-2xl border border-indigo-700 w-24 text-center">
+                            <span class="block text-3xl font-bold">55</span>
+                            <span class="text-xs text-indigo-300 uppercase">Mins</span>
+                        </div>
+                    </div>
+                    <button class="bg-amber-400 hover:bg-amber-500 text-indigo-900 px-10 py-4 rounded-2xl font-bold transition-all transform hover:scale-105">
+                        Claim My Discount
+                    </button>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20">
+                        <span class="text-amber-400 font-bold">Bundle 1</span>
+                        <h4 class="text-xl font-bold mt-2">Student Pack</h4>
+                        <p class="text-sm text-indigo-200 mt-2">Notebooks, Pens, and Organizers.</p>
+                        <p class="mt-4 text-2xl font-bold">$24.99 <span class="text-sm line-through opacity-50">$35.00</span></p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20">
+                        <span class="text-green-400 font-bold">Bundle 2</span>
+                        <h4 class="text-xl font-bold mt-2">Fresh Morning</h4>
+                        <p class="text-sm text-indigo-200 mt-2">Milk, Bread, Eggs & Fruit Basket.</p>
+                        <p class="mt-4 text-2xl font-bold">$18.50 <span class="text-sm line-through opacity-50">$25.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="bg-slate-50 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="md:w-2/5 bg-indigo-600 p-12 text-white">
+                    <h2 class="text-3xl font-bold mb-6">Bulk Request</h2>
+                    <p class="opacity-80 mb-8">Need to order for your office or a special event? Fill out this form and our team will get back to you with a custom quote within 2 hours.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center"><i data-lucide="check" class="mr-3 w-5 h-5 text-indigo-300"></i> Wholesale Prices</li>
+                        <li class="flex items-center"><i data-lucide="check" class="mr-3 w-5 h-5 text-indigo-300"></i> Custom Packaging</li>
+                        <li class="flex items-center"><i data-lucide="check" class="mr-3 w-5 h-5 text-indigo-300"></i> Scheduled Delivery</li>
+                    </ul>
+                </div>
+                <div class="md:w-3/5 p-12">
+                    <form id="orderForm" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all" placeholder="John Doe">
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all" placeholder="john@example.com">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Category of Interest</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-600 outline-none">
+                                <option>Select a category</option>
+                                <option>Office Stationery</option>
+                                <option>Bulk Groceries</option>
+                                <option>Corporate Gifts</option>
+                                <option>Household Supplies</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Message/Requirements</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-600 outline-none" placeholder="Describe your needs..."></textarea>
+                        </div>
+                        <div class="col-span-2">
+                            <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100">
+                                Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Customer Love</h2>
+                <div class="w-20 h-1.5 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm hover-lift border border-slate-100">
+                    <div class="flex text-amber-400 mb-4">
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"The only place I find high-quality fountain pen inks and fresh sourdough bread in one go. Life saver!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full mr-4 flex items-center justify-center font-bold text-indigo-600">SM</div>
+                        <div>
+                            <h4 class="font-bold">Sarah Miller</h4>
+                            <p class="text-xs text-slate-400">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm hover-lift border border-slate-100">
+                    <div class="flex text-amber-400 mb-4">
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Incredibly fast delivery. I ordered school supplies for my kids at breakfast and they arrived before lunch."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-rose-100 rounded-full mr-4 flex items-center justify-center font-bold text-rose-600">JD</div>
+                        <div>
+                            <h4 class="font-bold">James Davis</h4>
+                            <p class="text-xs text-slate-400">Busy Parent</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm hover-lift border border-slate-100">
+                    <div class="flex text-amber-400 mb-4">
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Cornerstone has the best selection of organic snacks. Their staff is also very knowledgeable and helpful."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full mr-4 flex items-center justify-center font-bold text-amber-600">RK</div>
+                        <div>
+                            <h4 class="font-bold">Robert King</h4>
+                            <p class="text-xs text-slate-400">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Find Us In Person</h2>
+                    <p class="text-slate-600 mb-8">Visit our flagship store to experience our full range of products and enjoy a complimentary coffee while you browse.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-indigo-50 p-3 rounded-xl mr-4 text-indigo-600">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Address</h4>
+                                <p class="text-slate-600">123 Marketplace Avenue, Suite 400<br/>San Francisco, CA 94103</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-indigo-50 p-3 rounded-xl mr-4 text-indigo-600">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Opening Hours</h4>
+                                <p class="text-slate-600">Mon - Fri: 8:00 AM - 9:00 PM<br/>Sat - Sun: 9:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-[400px] bg-slate-200 rounded-[2.5rem] overflow-hidden shadow-inner relative group">
+                    <!-- Placeholder for Map -->
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=1000" alt="Map View" class="w-full h-full object-cover grayscale">
+                    <div class="absolute inset-0 bg-indigo-600/10 group-hover:bg-transparent transition-all"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <a href="https://maps.google.com" target="_blank" class="bg-white text-indigo-600 px-6 py-3 rounded-xl font-bold shadow-xl flex items-center hover:scale-105 transition-transform">
+                            <i data-lucide="navigation" class="mr-2"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="shopping-bag" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-bold">Cornerstone</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed mb-6">Modern neighborhood store providing premium essentials with old-fashioned care.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Shop Catalog</a></li>
+                        <li><a href="#offers" class="hover:text-white transition-colors">Latest Offers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Help & Support</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Bulk Orders</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Delivery Info</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-slate-400 mb-4 text-sm">Subscribe for weekly deals and fresh stock updates.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="Email Address" class="w-full bg-slate-800 border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-indigo-600 outline-none text-white">
+                        <button class="absolute right-2 top-2 bottom-2 bg-indigo-600 text-white px-4 rounded-lg hover:bg-indigo-700 transition-all">
+                            Join
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 Cornerstone Essentials Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification UI -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-2xl opacity-0 transition-all duration-300 z-[100] flex items-center">
+        <i data-lucide="check-circle" class="mr-3 text-green-400"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <script>
+        // Lucide Icons initialization
+        lucide.createIcons();
+
+        // Product Database
+        const products = [
+            { id: 1, name: 'Premium Sketchpad', category: 'stationery', price: 12.50, tag: 'Best Seller', img: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&q=80&w=400' },
+            { id: 2, name: 'Organic Honey 500g', category: 'grocery', price: 15.00, tag: 'Fresh', img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=400' },
+            { id: 3, name: 'Eco-Friendly Dish Soap', category: 'household', price: 8.99, tag: 'Eco', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=400' },
+            { id: 4, name: 'Japanese Gel Pen Set', category: 'stationery', price: 19.99, tag: 'Imported', img: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&q=80&w=400' },
+            { id: 5, name: 'Hand-picked Avocado', category: 'grocery', price: 2.50, tag: 'Daily', img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&q=80&w=400' },
+            { id: 6, name: 'Aromatic Coffee Beans', category: 'grocery', price: 22.00, tag: 'Limited', img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=400' },
+            { id: 7, name: 'Cotton Storage Baskets', category: 'household', price: 35.00, tag: 'Stylish', img: 'https://images.unsplash.com/photo-1591085686350-798c0f999659?auto=format&fit=crop&q=80&w=400' },
+            { id: 8, name: 'Moleskine Classic', category: 'stationery', price: 24.99, tag: 'Iconic', img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=400' }
+        ];
+
+        let cartCount = 0;
+
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = items.map(product => `
+                <div class="bg-white rounded-[2rem] p-4 shadow-sm border border-slate-100 product-card relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative rounded-2xl overflow-hidden mb-4 aspect-square bg-slate-100">
+                        <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-indigo-600 shadow-sm">${product.tag}</span>
+                    </div>
+                    <div class="px-2">
+                        <p class="text-xs text-slate-400 uppercase tracking-widest mb-1">${product.category}</p>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">${product.name}</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-indigo-600 font-bold">$${product.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${product.name}')" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition-all flex items-center justify-center">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active', 'bg-indigo-600', 'text-white'));
+            const activeBtn = event.target;
+            activeBtn.classList.add('active', 'bg-indigo-600', 'text-white');
+
+            const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+            renderProducts(filtered);
+        }
+
+        function addToCart(name) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            showToast(`Added ${name} to cart!`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.innerText = message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, -20px)';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 0)';
+            }, 3000);
+        }
+
+        // Handle Order Form
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast("Request sent! We'll contact you soon.");
+            e.target.reset();
+        });
+
+        // Initialize
+        renderProducts(products);
+
+        // Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
